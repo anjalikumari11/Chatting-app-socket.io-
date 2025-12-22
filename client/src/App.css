@@ -1,3 +1,8 @@
 .mainContainer{
     background: linear-gradient(180deg, #6a6fd4, #8f6fd4);
 }
+@media (max-width: 768px) {
+  .mainContainer {
+    height: auto;
+  }
+}

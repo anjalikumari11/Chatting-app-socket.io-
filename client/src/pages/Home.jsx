@@ -1,14 +1,13 @@
-import React, { useState } from 'react'
-import Friends from '../components/Friends'
-import ChartBox from '../components/ChartBox'
+import React, { useState, useEffect } from 'react';
+import Friends from '../components/Friends';
+import ChartBox from '../components/ChartBox';
 import "../App.css";
 import { useSocket } from '../context/socket';
-import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+
 function Home() {
   const { socket } = useSocket();
   const [name, setName] = useState("");
-
   const { chatId } = useParams();
 
   useEffect(() => {
@@ -16,22 +15,39 @@ function Home() {
 
     socket.on("new-request", (data) => {
       alert(data.message);
-
       console.log("Notification:", data);
     });
 
     return () => socket.off("new-request");
   }, [socket]);
 
-
   return (
-    <div className='row p-0 m-0 mainContainer'>
-      <div className='col-lg-4 col-2'><Friends setName={setName} /></div>
-      <div className='col-lg-8 col-10'>{
-        !chatId ? <h1>Select the Person to chat</h1> : <ChartBox chatId={chatId} name={name} />
-      }</div>
+    <div className="container-fluid p-0 mainContainer">
+      <div className="row m-0 vh-100">
+
+        {/* Friends Section */}
+        <div
+          className={`col-lg-4 col-md-5 col-12 p-0
+          ${chatId ? 'd-none d-md-block' : ''}`}
+        >
+          <Friends setName={setName} />
+        </div>
+
+        {/* Chat Section */}
+        <div
+          className={`col-lg-8 col-md-7 col-12 p-0 mt-4
+          ${!chatId ? 'd-none d-md-block' : ''}`}
+        >
+          {
+            !chatId
+              ? <h3 className="text-center mt-5">Select a person to chat</h3>
+              : <ChartBox chatId={chatId} name={name} />
+          }
+        </div>
+
+      </div>
     </div>
-  )
+  );
 }
 
-export default Home
+export default Home;
